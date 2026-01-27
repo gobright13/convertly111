@@ -1,36 +1,87 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Zap, Users, Target, BarChart3, Magnet, MessageSquare, TrendingUp, Layers, Bot, User, Settings, Video, UserCheck, Rocket, PenTool, Phone } from "lucide-react";
+import { 
+  Menu, X, Zap, Users, Target, BarChart3, Magnet, 
+  MessageSquare, TrendingUp, Layers, Bot, User, 
+  Settings, Video, UserCheck, Rocket, PenTool, Phone,
+  ChevronDown, FileText, Globe, Mail
+} from "lucide-react";
 import { cn } from "@/lib/utils";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const navigationGroups = [
   {
-    name: "AI",
+    name: "AI Features",
     items: [
-      { name: "Launch", href: "/ai-launch", icon: Zap },
-      { name: "Campaigns", href: "/ai-email-sms", icon: Zap },
-      { name: "Ads", href: "/ai-ads", icon: Target },
-      { name: "Calls", href: "/call-booking", icon: Phone },
+      { name: "🚀 Launch Assistant", href: "/ai-launch", icon: Zap },
+      { name: "🤖 Campaign Automation", href: "/ai-email-sms", icon: Zap },
+      { name: "🎯 Ad Launcher", href: "/ai-ads", icon: Target },
+      { name: "📞 Call & Booking", href: "/call-booking", icon: Phone },
     ]
   },
   {
-    name: "Core",
+    name: "Core Features",
     items: [
       { name: "Dashboard", href: "/dashboard", icon: BarChart3 },
-      { name: "Leads", href: "/leads", icon: Users },
+      { name: "Lead Magnets", href: "/lead-magnets", icon: Magnet },
       { name: "Funnels", href: "/funnels", icon: Target },
+      { name: "🎯 Funnel Builder", href: "/funnel-builder", icon: Target },
+      { name: "Leads", href: "/leads", icon: Users },
     ]
   },
   {
-    name: "Marketing",
+    name: "Email Marketing",
     items: [
-      { name: "Email", href: "/email-marketing", icon: PenTool },
-      { name: "Pages", href: "/page-builder", icon: PenTool },
-      { name: "Webinars", href: "/webinars", icon: Video },
+      { name: "📧 Campaign Builder", href: "/email-marketing", icon: Mail },
+      { name: "✉️ Email Builder", href: "/email-builder", icon: PenTool },
+    ]
+  },
+  {
+    name: "Learning & Growth",
+    items: [
+      { name: "🎥 Webinars", href: "/webinars", icon: Video },
+      { name: "🏛️ Membership Site", href: "/membership", icon: UserCheck },
+    ]
+  },
+  {
+    name: "Marketing Tools", 
+    items: [
+      { name: "Page Builder", href: "/page-builder", icon: PenTool },
+      { name: "🚀 Advanced Builder", href: "/advanced-builder", icon: Zap },
+      { name: "Multi-Channel", href: "/channels", icon: MessageSquare },
+      { name: "Analytics", href: "/analytics", icon: TrendingUp },
+    ]
+  },
+  {
+    name: "Business Growth",
+    items: [
+      { name: "🤝 Affiliates", href: "/affiliates", icon: UserCheck },
+      { name: "🚀 Launch Planner", href: "/launch-planner", icon: Rocket },
+    ]
+  },
+  {
+    name: "Advanced",
+    items: [
+      { name: "CRM", href: "/crm", icon: Users },
+      { name: "AI Coach", href: "/ai-coach", icon: Bot },
+      { name: "Integrations", href: "/integrations", icon: Layers },
+      { name: "Profile", href: "/profile", icon: User },
+      { name: "Settings", href: "/settings", icon: Settings },
     ]
   }
 ];
+
+// Helper to handle Lucide icons that might be missing or passed as components
+const IconWrapper = ({ icon: Icon, className }: { icon: any, className?: string }) => {
+  if (!Icon) return null;
+  return <Icon className={className} />;
+};
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -51,24 +102,34 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Desktop Navigation - Only show on dashboard pages */}
+          {/* Desktop Navigation - Dropdowns */}
           {!isHomepage && (
-            <div className="hidden lg:flex items-center space-x-6">
+            <div className="hidden lg:flex items-center space-x-2">
               {navigationGroups.map((group) => (
-                <div key={group.name} className="flex items-center space-x-4">
-                  {group.items.map((item) => (
-                    <Link
-                      key={item.name}
-                      to={item.href}
-                      className={cn(
-                        "text-sm font-medium transition-colors hover:text-primary",
-                        isActive(item.href) ? "text-primary" : "text-muted-foreground"
-                      )}
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
-                </div>
+                <DropdownMenu key={group.name}>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="sm" className="flex items-center gap-1 h-9 px-3">
+                      {group.name}
+                      <ChevronDown className="h-4 w-4 opacity-50" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="start" className="w-56">
+                    {group.items.map((item) => (
+                      <DropdownMenuItem key={item.name} asChild>
+                        <Link
+                          to={item.href}
+                          className={cn(
+                            "flex items-center gap-2 w-full cursor-pointer",
+                            isActive(item.href) && "bg-accent text-accent-foreground"
+                          )}
+                        >
+                          <IconWrapper icon={item.icon} className="h-4 w-4" />
+                          <span>{item.name}</span>
+                        </Link>
+                      </DropdownMenuItem>
+                    ))}
+                  </DropdownMenuContent>
+                </DropdownMenu>
               ))}
             </div>
           )}
@@ -101,7 +162,7 @@ export function Navbar() {
                 <Button variant="outline" size="sm" asChild>
                   <Link to="/dashboard">Login</Link>
                 </Button>
-                <Button variant="gradient" size="sm" asChild>
+                <Button variant="default" size="sm" asChild className="bg-primary text-white">
                   <Link to="/dashboard">Start Free Trial</Link>
                 </Button>
               </>
@@ -123,7 +184,7 @@ export function Navbar() {
 
         {/* Mobile menu */}
         {isOpen && (
-          <div className="md:hidden border-t border-border bg-background">
+          <div className="md:hidden border-t border-border bg-background max-h-[calc(100vh-4rem)] overflow-y-auto">
             <div className="px-2 pt-2 pb-3 space-y-1">
               {!isHomepage && navigationGroups.map((group) => (
                 <div key={group.name} className="py-2">
@@ -134,22 +195,23 @@ export function Navbar() {
                       to={item.href}
                       onClick={() => setIsOpen(false)}
                       className={cn(
-                        "block px-3 py-2 rounded-md text-base font-medium",
+                        "flex items-center gap-2 px-3 py-2 rounded-md text-base font-medium",
                         isActive(item.href) ? "bg-primary/10 text-primary" : "text-muted-foreground hover:bg-muted"
                       )}
                     >
+                      <IconWrapper icon={item.icon} className="h-5 w-5" />
                       {item.name}
                     </Link>
                   ))}
                 </div>
               ))}
-              <div className="pt-4 space-y-2">
+              <div className="pt-4 pb-2 space-y-2 px-2">
                 {isHomepage ? (
                   <>
                     <Button variant="outline" className="w-full" asChild>
                       <Link to="/dashboard" onClick={() => setIsOpen(false)}>Login</Link>
                     </Button>
-                    <Button variant="gradient" className="w-full" asChild>
+                    <Button variant="default" className="w-full bg-primary text-white" asChild>
                       <Link to="/dashboard" onClick={() => setIsOpen(false)}>Start Free Trial</Link>
                     </Button>
                   </>

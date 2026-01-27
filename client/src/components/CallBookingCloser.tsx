@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Calendar, Clock, Phone, MessageSquare, Mic, Video, Zap, Settings } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export default function CallBookingCloser() {
   const [activeTab, setActiveTab] = useState("setup");
@@ -47,7 +48,10 @@ export default function CallBookingCloser() {
             variant={activeTab === tab.id ? "default" : "ghost"}
             size="sm"
             onClick={() => setActiveTab(tab.id)}
-            className="flex items-center space-x-2"
+            className={cn(
+              "flex items-center space-x-2",
+              activeTab === tab.id && "text-white"
+            )}
           >
             <tab.icon className="w-4 h-4" />
             <span>{tab.label}</span>
