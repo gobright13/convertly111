@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Plus, Calendar, Target, Users, BarChart3, CheckCircle, Clock, Zap, Rocket, FileText, Mail, Globe, Share2 } from 'lucide-react';
+import { Plus, Calendar, Target, Users, BarChart3, CheckCircle, Clock, Zap, Rocket, FileText, Mail, Globe, Share2, Search, Send, MessageSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -12,6 +12,13 @@ import { toast } from 'sonner';
 const LaunchPlanner = () => {
   const [activeTab, setActiveTab] = useState('launches');
   const [showBuilder, setShowBuilder] = useState(false);
+  const [aiQuery, setAiQuery] = useState('');
+
+  const handleAiAssistant = () => {
+    if (!aiQuery.trim()) return;
+    toast.success("AI is generating your launch assets...");
+    setAiQuery('');
+  };
 
   const mockLaunches = [
     {
@@ -74,297 +81,323 @@ const LaunchPlanner = () => {
           </Button>
         </div>
 
-        <Tabs defaultValue="overview" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-6">
-            <TabsTrigger value="overview">Overview</TabsTrigger>
-            <TabsTrigger value="timeline">Timeline</TabsTrigger>
-            <TabsTrigger value="assets">Assets</TabsTrigger>
-            <TabsTrigger value="audience">Audience</TabsTrigger>
-            <TabsTrigger value="channels">Channels</TabsTrigger>
-            <TabsTrigger value="analytics">Analytics</TabsTrigger>
-          </TabsList>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="lg:col-span-2 space-y-6">
+            <Tabs defaultValue="overview" className="space-y-6">
+              <TabsList className="grid w-full grid-cols-6">
+                <TabsTrigger value="overview">Overview</TabsTrigger>
+                <TabsTrigger value="timeline">Timeline</TabsTrigger>
+                <TabsTrigger value="assets">Assets</TabsTrigger>
+                <TabsTrigger value="audience">Audience</TabsTrigger>
+                <TabsTrigger value="channels">Channels</TabsTrigger>
+                <TabsTrigger value="analytics">Analytics</TabsTrigger>
+              </TabsList>
 
-          <TabsContent value="overview" className="space-y-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Rocket className="w-5 h-5" />
-                  Launch Configuration
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium mb-2">Campaign Name</label>
-                    <Input placeholder="Enter campaign name" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium mb-2">Launch Date</label>
-                    <Input type="date" />
-                  </div>
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-2">Campaign Description</label>
-                  <Textarea placeholder="Describe your launch campaign..." rows={4} />
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div>
-                    <label className="block text-sm font-medium mb-2">Campaign Type</label>
-                    <select className="w-full p-2 border rounded-md">
-                      <option>Product Launch</option>
-                      <option>Course Launch</option>
-                      <option>Service Launch</option>
-                      <option>Event Launch</option>
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium mb-2">Revenue Goal</label>
-                    <Input placeholder="$50,000" />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium mb-2">Lead Goal</label>
-                    <Input placeholder="5,000 leads" />
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
-
-          <TabsContent value="timeline" className="space-y-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Calendar className="w-5 h-5" />
-                  Launch Timeline
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                {[
-                  { phase: "Pre-Launch", duration: "8 weeks before", tasks: ["Create lead magnet", "Build email sequences", "Set up landing pages"] },
-                  { phase: "Announcement", duration: "4 weeks before", tasks: ["Announce to audience", "Start email nurture", "Social media teasers"] },
-                  { phase: "Cart Open", duration: "1 week before", tasks: ["Open sales cart", "Send launch emails", "Run paid ads"] },
-                  { phase: "Launch Day", duration: "Launch day", tasks: ["Final push emails", "Social media blitz", "Live events"] },
-                  { phase: "Post-Launch", duration: "After launch", tasks: ["Thank you sequence", "Deliver product", "Gather testimonials"] }
-                ].map((phase, index) => (
-                  <div key={index} className="border rounded-lg p-4">
-                    <div className="flex items-center justify-between mb-4">
+              <TabsContent value="overview" className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Rocket className="w-5 h-5" />
+                      Launch Configuration
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <h3 className="font-semibold text-lg">{phase.phase}</h3>
-                        <p className="text-sm text-muted-foreground">{phase.duration}</p>
+                        <label className="block text-sm font-medium mb-2">Campaign Name</label>
+                        <Input placeholder="Enter campaign name" />
                       </div>
-                      <Badge variant="outline">Phase {index + 1}</Badge>
+                      <div>
+                        <label className="block text-sm font-medium mb-2">Launch Date</label>
+                        <Input type="date" />
+                      </div>
                     </div>
-                    <div className="space-y-2">
-                      {phase.tasks.map((task, taskIndex) => (
-                        <div key={taskIndex} className="flex items-center space-x-2">
-                          <input type="checkbox" className="rounded" />
-                          <span className="text-sm">{task}</span>
+                    <div>
+                      <label className="block text-sm font-medium mb-2">Campaign Description</label>
+                      <Textarea placeholder="Describe your launch campaign..." rows={4} />
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div>
+                        <label className="block text-sm font-medium mb-2">Campaign Type</label>
+                        <select className="w-full p-2 border rounded-md bg-background">
+                          <option>Product Launch</option>
+                          <option>Course Launch</option>
+                          <option>Service Launch</option>
+                          <option>Event Launch</option>
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium mb-2">Revenue Goal</label>
+                        <Input placeholder="$50,000" />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium mb-2">Lead Goal</label>
+                        <Input placeholder="5,000 leads" />
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="timeline" className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Calendar className="w-5 h-5" />
+                      Launch Timeline
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    {[
+                      { phase: "Pre-Launch", duration: "8 weeks before", tasks: ["Create lead magnet", "Build email sequences", "Set up landing pages"] },
+                      { phase: "Announcement", duration: "4 weeks before", tasks: ["Announce to audience", "Start email nurture", "Social media teasers"] },
+                      { phase: "Cart Open", duration: "1 week before", tasks: ["Open sales cart", "Send launch emails", "Run paid ads"] },
+                      { phase: "Launch Day", duration: "Launch day", tasks: ["Final push emails", "Social media blitz", "Live events"] },
+                      { phase: "Post-Launch", duration: "After launch", tasks: ["Thank you sequence", "Deliver product", "Gather testimonials"] }
+                    ].map((phase, index) => (
+                      <div key={index} className="border rounded-lg p-4">
+                        <div className="flex items-center justify-between mb-4">
+                          <div>
+                            <h3 className="font-semibold text-lg">{phase.phase}</h3>
+                            <p className="text-sm text-muted-foreground">{phase.duration}</p>
+                          </div>
+                          <Badge variant="outline">Phase {index + 1}</Badge>
+                        </div>
+                        <div className="space-y-2">
+                          {phase.tasks.map((task, taskIndex) => (
+                            <div key={taskIndex} className="flex items-center space-x-2">
+                              <input type="checkbox" className="rounded border-input" />
+                              <span className="text-sm">{task}</span>
+                            </div>
+                          ))}
+                        </div>
+                        <Button variant="outline" size="sm" className="mt-4">
+                          <Plus className="w-4 h-4 mr-1" />
+                          Add Task
+                        </Button>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+              </TabsContent>
+
+              <TabsContent value="assets" className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <FileText className="w-5 h-5" />
+                      Launch Assets
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {[
+                        { name: "Sales Page", status: "completed", type: "Landing Page" },
+                        { name: "Lead Magnet", status: "in-progress", type: "PDF" },
+                        { name: "Email Sequence", status: "completed", type: "Email Series" },
+                        { name: "Social Media Kit", status: "planning", type: "Graphics" },
+                        { name: "Video Sales Letter", status: "in-progress", type: "Video" },
+                        { name: "Testimonials", status: "completed", type: "Social Proof" }
+                      ].map((asset, index) => (
+                        <div key={index} className="border rounded-lg p-4">
+                          <div className="flex items-center justify-between mb-2">
+                            <h4 className="font-medium">{asset.name}</h4>
+                            <Badge variant={asset.status === 'completed' ? 'default' : 'outline'}>
+                              {asset.status}
+                            </Badge>
+                          </div>
+                          <p className="text-sm text-muted-foreground mb-3">{asset.type}</p>
+                          <div className="flex space-x-2">
+                            <Button variant="outline" size="sm">Edit</Button>
+                            <Button variant="outline" size="sm">View</Button>
+                          </div>
                         </div>
                       ))}
                     </div>
-                    <Button variant="outline" size="sm" className="mt-4">
-                      <Plus className="w-4 h-4 mr-1" />
-                      Add Task
+                    <Button>
+                      <Plus className="w-4 h-4 mr-2" />
+                      Add Asset
                     </Button>
-                  </div>
-                ))}
-              </CardContent>
-            </Card>
-          </TabsContent>
+                  </CardContent>
+                </Card>
+              </TabsContent>
 
-          <TabsContent value="assets" className="space-y-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <FileText className="w-5 h-5" />
-                  Launch Assets
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {[
-                    { name: "Sales Page", status: "completed", type: "Landing Page" },
-                    { name: "Lead Magnet", status: "in-progress", type: "PDF" },
-                    { name: "Email Sequence", status: "completed", type: "Email Series" },
-                    { name: "Social Media Kit", status: "planning", type: "Graphics" },
-                    { name: "Video Sales Letter", status: "in-progress", type: "Video" },
-                    { name: "Testimonials", status: "completed", type: "Social Proof" }
-                  ].map((asset, index) => (
-                    <div key={index} className="border rounded-lg p-4">
-                      <div className="flex items-center justify-between mb-2">
-                        <h4 className="font-medium">{asset.name}</h4>
-                        <Badge variant={asset.status === 'completed' ? 'default' : 'outline'}>
-                          {asset.status}
-                        </Badge>
+              <TabsContent value="audience" className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Users className="w-5 h-5" />
+                      Target Audience
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                      <div>
+                        <h4 className="font-semibold mb-3">Audience Segments</h4>
+                        <div className="space-y-2">
+                          {[
+                            { name: "Existing Customers", size: "2,450", engagement: "High" },
+                            { name: "Email Subscribers", size: "8,920", engagement: "Medium" },
+                            { name: "Social Followers", size: "15,600", engagement: "Medium" },
+                            { name: "Cold Audience", size: "50,000+", engagement: "Low" }
+                          ].map((segment, index) => (
+                            <div key={index} className="flex items-center justify-between p-3 border rounded-md">
+                              <div>
+                                <span className="font-medium">{segment.name}</span>
+                                <p className="text-sm text-muted-foreground">{segment.size} people</p>
+                              </div>
+                              <Badge variant={segment.engagement === 'High' ? 'default' : 'outline'}>
+                                {segment.engagement}
+                              </Badge>
+                            </div>
+                          ))}
+                        </div>
                       </div>
-                      <p className="text-sm text-muted-foreground mb-3">{asset.type}</p>
-                      <div className="flex space-x-2">
-                        <Button variant="outline" size="sm">Edit</Button>
-                        <Button variant="outline" size="sm">View</Button>
+                      <div>
+                        <h4 className="font-semibold mb-3">Launch Sequence</h4>
+                        <div className="space-y-2">
+                          {[
+                            { day: "Day -14", action: "Tease announcement", audience: "Email + Social" },
+                            { day: "Day -7", action: "Full announcement", audience: "All segments" },
+                            { day: "Day -3", action: "Early bird offer", audience: "VIP list" },
+                            { day: "Day 0", action: "Launch day push", audience: "Everyone" },
+                            { day: "Day +3", action: "Final call", audience: "Non-purchasers" }
+                          ].map((item, index) => (
+                            <div key={index} className="flex items-center justify-between p-3 border rounded-md">
+                              <div>
+                                <span className="font-medium">{item.day}</span>
+                                <p className="text-sm text-muted-foreground">{item.action}</p>
+                              </div>
+                              <span className="text-xs text-muted-foreground">{item.audience}</span>
+                            </div>
+                          ))}
+                        </div>
                       </div>
                     </div>
-                  ))}
-                </div>
-                <Button>
-                  <Plus className="w-4 h-4 mr-2" />
-                  Add Asset
-                </Button>
-              </CardContent>
-            </Card>
-          </TabsContent>
+                  </CardContent>
+                </Card>
+              </TabsContent>
 
-          <TabsContent value="audience" className="space-y-6">
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Users className="w-5 h-5" />
-                  Target Audience
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div>
-                    <h4 className="font-semibold mb-3">Audience Segments</h4>
-                    <div className="space-y-2">
+              <TabsContent value="channels" className="space-y-6">
+                <Card>
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <Globe className="w-5 h-5" />
+                      Marketing Channels
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       {[
-                        { name: "Existing Customers", size: "2,450", engagement: "High" },
-                        { name: "Email Subscribers", size: "8,920", engagement: "Medium" },
-                        { name: "Social Followers", size: "15,600", engagement: "Medium" },
-                        { name: "Cold Audience", size: "50,000+", engagement: "Low" }
-                      ].map((segment, index) => (
-                        <div key={index} className="flex items-center justify-between p-3 border rounded-md">
-                          <div>
-                            <span className="font-medium">{segment.name}</span>
-                            <p className="text-sm text-muted-foreground">{segment.size} people</p>
+                        { name: "Email Marketing", budget: "$2,000", reach: "10,000", status: "active" },
+                        { name: "Social Media Ads", budget: "$5,000", reach: "50,000", status: "active" },
+                        { name: "Influencer Partners", budget: "$3,000", reach: "25,000", status: "planning" },
+                        { name: "Content Marketing", budget: "$1,000", reach: "15,000", status: "active" },
+                        { name: "Affiliate Program", budget: "$4,000", reach: "30,000", status: "planning" },
+                        { name: "PR & Media", budget: "$2,500", reach: "100,000", status: "planning" }
+                      ].map((channel, index) => (
+                        <div key={index} className="border rounded-lg p-4">
+                          <div className="flex items-center justify-between mb-2">
+                            <h4 className="font-medium">{channel.name}</h4>
+                            <Badge variant={channel.status === 'active' ? 'default' : 'outline'}>
+                              {channel.status}
+                            </Badge>
                           </div>
-                          <Badge variant={segment.engagement === 'High' ? 'default' : 'outline'}>
-                            {segment.engagement}
-                          </Badge>
+                          <div className="grid grid-cols-2 gap-4 text-sm text-muted-foreground mb-3">
+                            <div>
+                              <span className="font-medium">Budget:</span> {channel.budget}
+                            </div>
+                            <div>
+                              <span className="font-medium">Reach:</span> {channel.reach}
+                            </div>
+                          </div>
+                          <div className="flex space-x-2">
+                            <Button variant="outline" size="sm">Configure</Button>
+                            <Button variant="outline" size="sm">Analytics</Button>
+                          </div>
                         </div>
                       ))}
                     </div>
-                  </div>
-                  <div>
-                    <h4 className="font-semibold mb-3">Launch Sequence</h4>
-                    <div className="space-y-2">
-                      {[
-                        { day: "Day -14", action: "Tease announcement", audience: "Email + Social" },
-                        { day: "Day -7", action: "Full announcement", audience: "All segments" },
-                        { day: "Day -3", action: "Early bird offer", audience: "VIP list" },
-                        { day: "Day 0", action: "Launch day push", audience: "Everyone" },
-                        { day: "Day +3", action: "Final call", audience: "Non-purchasers" }
-                      ].map((item, index) => (
-                        <div key={index} className="flex items-center justify-between p-3 border rounded-md">
-                          <div>
-                            <span className="font-medium">{item.day}</span>
-                            <p className="text-sm text-muted-foreground">{item.action}</p>
-                          </div>
-                          <span className="text-xs text-muted-foreground">{item.audience}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </TabsContent>
+                  </CardContent>
+                </Card>
+              </TabsContent>
 
-          <TabsContent value="channels" className="space-y-6">
-            <Card>
+              <TabsContent value="analytics" className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <Card>
+                    <CardContent className="pt-6">
+                      <div className="flex items-center space-x-2">
+                        <Target className="w-4 h-4 text-blue-500" />
+                        <span className="text-sm font-medium text-muted-foreground">Revenue Goal</span>
+                      </div>
+                      <div className="text-2xl font-bold">$50,000</div>
+                      <Progress value={42} className="mt-2" />
+                      <p className="text-xs text-muted-foreground mt-1">$21,000 achieved</p>
+                    </CardContent>
+                  </Card>
+                  <Card>
+                    <CardContent className="pt-6">
+                      <div className="flex items-center space-x-2">
+                        <Users className="w-4 h-4 text-green-500" />
+                        <span className="text-sm font-medium text-muted-foreground">Lead Goal</span>
+                      </div>
+                      <div className="text-2xl font-bold">5,000</div>
+                      <Progress value={65} className="mt-2" />
+                      <p className="text-xs text-muted-foreground mt-1">3,250 leads generated</p>
+                    </CardContent>
+                  </Card>
+                </div>
+              </TabsContent>
+            </Tabs>
+          </div>
+
+          <div className="space-y-6">
+            <Card className="border-primary/20 bg-primary/5 sticky top-24">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Globe className="w-5 h-5" />
-                  Marketing Channels
+                <CardTitle className="flex items-center gap-2 text-primary">
+                  <Zap className="w-5 h-5" />
+                  AI Launch Assistant
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {[
-                    { name: "Email Marketing", budget: "$2,000", reach: "10,000", status: "active" },
-                    { name: "Social Media Ads", budget: "$5,000", reach: "50,000", status: "active" },
-                    { name: "Influencer Partners", budget: "$3,000", reach: "25,000", status: "planning" },
-                    { name: "Content Marketing", budget: "$1,000", reach: "15,000", status: "active" },
-                    { name: "Affiliate Program", budget: "$4,000", reach: "30,000", status: "planning" },
-                    { name: "PR & Media", budget: "$2,500", reach: "100,000", status: "planning" }
-                  ].map((channel, index) => (
-                    <div key={index} className="border rounded-lg p-4">
-                      <div className="flex items-center justify-between mb-2">
-                        <h4 className="font-medium">{channel.name}</h4>
-                        <Badge variant={channel.status === 'active' ? 'default' : 'outline'}>
-                          {channel.status}
-                        </Badge>
-                      </div>
-                      <div className="grid grid-cols-2 gap-4 text-sm text-muted-foreground mb-3">
-                        <div>
-                          <span className="font-medium">Budget:</span> {channel.budget}
-                        </div>
-                        <div>
-                          <span className="font-medium">Reach:</span> {channel.reach}
-                        </div>
-                      </div>
-                      <div className="flex space-x-2">
-                        <Button variant="outline" size="sm">Configure</Button>
-                        <Button variant="outline" size="sm">Analytics</Button>
-                      </div>
-                    </div>
-                  ))}
+                <p className="text-sm text-muted-foreground">
+                  I can help you generate email sequences, landing page copy, or social media kits based on your launch plan.
+                </p>
+                <div className="space-y-2">
+                  <Textarea 
+                    placeholder="E.g., Generate a 5-day email sequence for this launch..."
+                    value={aiQuery}
+                    onChange={(e) => setAiQuery(e.target.value)}
+                    className="min-h-[100px] bg-background"
+                  />
+                  <Button className="w-full bg-primary text-white hover:bg-primary/90" onClick={handleAiAssistant}>
+                    <Send className="w-4 h-4 mr-2" />
+                    Generate Assets
+                  </Button>
+                </div>
+                <div className="pt-4 border-t space-y-2">
+                  <h4 className="text-xs font-semibold uppercase text-muted-foreground">Suggested Tasks</h4>
+                  <Button variant="ghost" size="sm" className="w-full justify-start text-xs h-auto py-2 px-2" onClick={() => setAiQuery("Write a high-converting sales page headline and sub-headline for this launch.")}>
+                    <MessageSquare className="w-3 h-3 mr-2" />
+                    Write Sales Page Copy
+                  </Button>
+                  <Button variant="ghost" size="sm" className="w-full justify-start text-xs h-auto py-2 px-2" onClick={() => setAiQuery("Create 10 social media post ideas for pre-launch buzz.")}>
+                    <MessageSquare className="w-3 h-3 mr-2" />
+                    Social Media Content
+                  </Button>
+                  <Button variant="ghost" size="sm" className="w-full justify-start text-xs h-auto py-2 px-2" onClick={() => setAiQuery("Outline an 8-week launch timeline with key milestones.")}>
+                    <MessageSquare className="w-3 h-3 mr-2" />
+                    Optimize Timeline
+                  </Button>
                 </div>
               </CardContent>
             </Card>
-          </TabsContent>
-
-          <TabsContent value="analytics" className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-              <Card>
-                <CardContent className="pt-6">
-                  <div className="flex items-center space-x-2">
-                    <Target className="w-4 h-4 text-blue-500" />
-                    <span className="text-sm font-medium text-muted-foreground">Revenue Goal</span>
-                  </div>
-                  <div className="text-2xl font-bold">$50,000</div>
-                  <Progress value={42} className="mt-2" />
-                  <p className="text-xs text-muted-foreground mt-1">$21,000 achieved</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="pt-6">
-                  <div className="flex items-center space-x-2">
-                    <Users className="w-4 h-4 text-green-500" />
-                    <span className="text-sm font-medium text-muted-foreground">Lead Goal</span>
-                  </div>
-                  <div className="text-2xl font-bold">5,000</div>
-                  <Progress value={65} className="mt-2" />
-                  <p className="text-xs text-muted-foreground mt-1">3,250 leads generated</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="pt-6">
-                  <div className="flex items-center space-x-2">
-                    <Clock className="w-4 h-4 text-orange-500" />
-                    <span className="text-sm font-medium text-muted-foreground">Days Remaining</span>
-                  </div>
-                  <div className="text-2xl font-bold">25</div>
-                  <p className="text-xs text-green-600">On track for launch</p>
-                </CardContent>
-              </Card>
-              <Card>
-                <CardContent className="pt-6">
-                  <div className="flex items-center space-x-2">
-                    <CheckCircle className="w-4 h-4 text-purple-500" />
-                    <span className="text-sm font-medium text-muted-foreground">Tasks Completed</span>
-                  </div>
-                  <div className="text-2xl font-bold">65%</div>
-                  <Progress value={65} className="mt-2" />
-                  <p className="text-xs text-muted-foreground mt-1">22 of 34 tasks done</p>
-                </CardContent>
-              </Card>
-            </div>
-          </TabsContent>
-        </Tabs>
+          </div>
+        </div>
 
         <div className="flex justify-end space-x-2">
           <Button variant="outline">Save Draft</Button>
-          <Button>Start Campaign</Button>
+          <Button className="bg-primary text-white hover:bg-primary/90">Start Campaign</Button>
         </div>
       </div>
     );

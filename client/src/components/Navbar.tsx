@@ -39,7 +39,6 @@ const navigationGroups = [
     name: "Email Marketing",
     items: [
       { name: "📧 Campaign Builder", href: "/email-marketing", icon: Mail },
-      { name: "✉️ Email Builder", href: "/email-builder", icon: PenTool },
     ]
   },
   {
@@ -52,8 +51,6 @@ const navigationGroups = [
   {
     name: "Marketing Tools", 
     items: [
-      { name: "Page Builder", href: "/page-builder", icon: PenTool },
-      { name: "🚀 Advanced Builder", href: "/advanced-builder", icon: Zap },
       { name: "Multi-Channel", href: "/channels", icon: MessageSquare },
       { name: "Analytics", href: "/analytics", icon: TrendingUp },
     ]
@@ -91,14 +88,14 @@ export function Navbar() {
   const isActive = (path: string) => location.pathname === path;
 
   return (
-    <nav className="bg-background/95 backdrop-blur-sm border-b border-border sticky top-0 z-50">
+    <nav className="bg-secondary backdrop-blur-sm border-b border-border sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between h-16">
           {/* Logo */}
           <div className="flex items-center">
             <Link to="/" className="flex items-center space-x-2">
               <img src="/cliently-logo.svg" alt="Cliently" className="w-8 h-8 rounded-lg" />
-              <span className="font-bold text-xl text-foreground">CLIENTLY</span>
+              <span className="font-bold text-xl text-white">CLIENTLY</span>
             </Link>
           </div>
 
@@ -108,9 +105,9 @@ export function Navbar() {
               {navigationGroups.map((group) => (
                 <DropdownMenu key={group.name}>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="sm" className="flex items-center gap-1 h-9 px-3">
+                    <Button variant="ghost" size="sm" className="flex items-center gap-1 h-9 px-3 text-white hover:bg-white/10">
                       {group.name}
-                      <ChevronDown className="h-4 w-4 opacity-50" />
+                      <ChevronDown className="h-4 w-4 opacity-70" />
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="start" className="w-56">
@@ -138,14 +135,7 @@ export function Navbar() {
           <div className="hidden md:flex items-center space-x-2">
             {!isHomepage && (
               <>
-                <Button variant="outline" size="sm" onClick={() => {
-                  const event = new CustomEvent('quickAddLead');
-                  window.dispatchEvent(event);
-                }}>
-                  <Users className="w-4 h-4 mr-2" />
-                  Lead
-                </Button>
-                <Button variant="default" size="sm" onClick={() => {
+                <Button variant="default" size="sm" className="bg-primary text-white hover:bg-primary/90" onClick={() => {
                   window.location.href = '/funnels';
                   setTimeout(() => {
                     const event = new CustomEvent('createFunnel');
