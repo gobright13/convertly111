@@ -101,13 +101,13 @@ export function Navbar() {
 
           {/* Desktop Navigation - Dropdowns */}
           {!isHomepage && (
-            <div className="hidden lg:flex items-center space-x-2">
+            <div className="hidden lg:flex items-center space-x-1 flex-1 justify-center px-4">
               {navigationGroups.map((group) => (
                 <DropdownMenu key={group.name}>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="sm" className="flex items-center gap-1 h-9 px-3 text-white hover:bg-white/10">
+                    <Button variant="ghost" size="sm" className="flex items-center gap-1 h-9 px-2 text-white hover:bg-white/10 text-xs xl:text-sm whitespace-nowrap">
                       {group.name}
-                      <ChevronDown className="h-4 w-4 opacity-70" />
+                      <ChevronDown className="h-3 w-3 opacity-70" />
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="start" className="w-56">
@@ -132,10 +132,10 @@ export function Navbar() {
           )}
 
           {/* Quick Actions */}
-          <div className="hidden md:flex items-center space-x-2">
+          <div className="hidden md:flex items-center space-x-2 shrink-0">
             {!isHomepage && (
               <>
-                <Button variant="default" size="sm" className="bg-primary text-white hover:bg-primary/90" onClick={() => {
+                <Button variant="default" size="sm" className="bg-primary text-white hover:bg-primary/90 whitespace-nowrap" onClick={() => {
                   window.location.href = '/funnels';
                   setTimeout(() => {
                     const event = new CustomEvent('createFunnel');

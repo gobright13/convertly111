@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Plus, Calendar, Target, Users, BarChart3, CheckCircle, Clock, Zap, Rocket, FileText, Mail, Globe, Share2, Search, Send, MessageSquare } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Plus, Calendar, Target, Users, BarChart3, CheckCircle, Clock, Zap, Rocket, FileText, Mail, Globe, Share2, Search, Send, MessageSquare, BookOpen, TrendingUp, DollarSign } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -12,13 +12,36 @@ import { toast } from 'sonner';
 const LaunchPlanner = () => {
   const [activeTab, setActiveTab] = useState('launches');
   const [showBuilder, setShowBuilder] = useState(false);
+  const [builderTab, setBuilderTab] = useState('overview');
   const [aiQuery, setAiQuery] = useState('');
 
-  const handleAiAssistant = () => {
-    if (!aiQuery.trim()) return;
-    toast.success("AI is generating your launch assets...");
+  const handleAiAssistant = (queryOverride?: string) => {
+    const finalQuery = queryOverride || aiQuery;
+    if (!finalQuery.trim()) return;
+    toast.success("AI is processing your request for " + builderTab + "...");
     setAiQuery('');
   };
+
+  const generateFullStrategy = () => {
+    toast.info("Generating comprehensive 360° launch strategy...");
+    setTimeout(() => {
+      toast.success("Strategy generated! Check the overview and timeline tabs for the full roadmap.");
+    }, 2000);
+  };
+
+  useEffect(() => {
+    if (showBuilder) {
+      const suggestionsByTab: Record<string, string> = {
+        overview: "Analyze my product and generate a high-level launch configuration, including unique value proposition and primary goals.",
+        timeline: "Create a detailed 8-week launch timeline with milestones for pre-launch, launch, and post-launch phases.",
+        assets: "Generate high-converting sales page headlines, email subject lines, and social media copy for this launch.",
+        audience: "Identify and segment my ideal target audience, and create a custom nurture sequence for each segment.",
+        channels: "Develop a cross-channel marketing strategy including email, social, and paid ads budget allocation.",
+        analytics: "Set realistic KPIs and conversion benchmarks for each stage of my launch funnel."
+      };
+      setAiQuery(suggestionsByTab[builderTab] || '');
+    }
+  }, [builderTab, showBuilder]);
 
   const mockLaunches = [
     {
@@ -83,7 +106,7 @@ const LaunchPlanner = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
-            <Tabs defaultValue="overview" className="space-y-6">
+            <Tabs value={builderTab} onValueChange={setBuilderTab} className="space-y-6">
               <TabsList className="grid w-full grid-cols-6">
                 <TabsTrigger value="overview">Overview</TabsTrigger>
                 <TabsTrigger value="timeline">Timeline</TabsTrigger>
@@ -354,41 +377,65 @@ const LaunchPlanner = () => {
           <div className="space-y-6">
             <Card className="border-primary/20 bg-primary/5 sticky top-24">
               <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-primary">
-                  <Zap className="w-5 h-5" />
-                  AI Launch Assistant
+                <CardTitle className="flex items-center justify-between text-primary">
+                  <div className="flex items-center gap-2">
+                    <Zap className="w-5 h-5" />
+                    AI Assistant
+                  </div>
+                  <Badge variant="outline" className="text-[10px] uppercase">Smart Context</Badge>
                 </CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                <p className="text-sm text-muted-foreground">
-                  I can help you generate email sequences, landing page copy, or social media kits based on your launch plan.
-                </p>
+                <Button 
+                  className="w-full bg-secondary text-white hover:bg-secondary/90 flex items-center justify-center gap-2 h-12"
+                  onClick={generateFullStrategy}
+                >
+                  <BookOpen className="w-5 h-5" />
+                  Generate Full Strategy
+                </Button>
+
+                <div className="p-3 bg-background rounded-md border border-primary/10">
+                  <h4 className="text-xs font-semibold mb-2 flex items-center gap-1">
+                    <TrendingUp className="w-3 h-3" />
+                    Focus: {builderTab.charAt(0).toUpperCase() + builderTab.slice(1)}
+                  </h4>
+                  <p className="text-[11px] text-muted-foreground leading-tight">
+                    AI is currently assisting with your launch {builderTab}. It will automate task creation, copy generation, and data analysis for this step.
+                  </p>
+                </div>
+
                 <div className="space-y-2">
                   <Textarea 
                     placeholder="E.g., Generate a 5-day email sequence for this launch..."
                     value={aiQuery}
                     onChange={(e) => setAiQuery(e.target.value)}
-                    className="min-h-[100px] bg-background"
+                    className="min-h-[100px] bg-background text-sm"
                   />
-                  <Button className="w-full bg-primary text-white hover:bg-primary/90" onClick={handleAiAssistant}>
-                    <Send className="w-4 h-4 mr-2" />
-                    Generate Assets
-                  </Button>
+                  <div className="flex gap-2">
+                    <Button variant="outline" size="sm" className="flex-1" onClick={() => setAiQuery('')}>Clear</Button>
+                    <Button className="flex-[2] bg-primary text-white hover:bg-primary/90" onClick={() => handleAiAssistant()}>
+                      <Send className="w-4 h-4 mr-2" />
+                      Execute AI
+                    </Button>
+                  </div>
                 </div>
+
                 <div className="pt-4 border-t space-y-2">
-                  <h4 className="text-xs font-semibold uppercase text-muted-foreground">Suggested Tasks</h4>
-                  <Button variant="ghost" size="sm" className="w-full justify-start text-xs h-auto py-2 px-2" onClick={() => setAiQuery("Write a high-converting sales page headline and sub-headline for this launch.")}>
-                    <MessageSquare className="w-3 h-3 mr-2" />
-                    Write Sales Page Copy
-                  </Button>
-                  <Button variant="ghost" size="sm" className="w-full justify-start text-xs h-auto py-2 px-2" onClick={() => setAiQuery("Create 10 social media post ideas for pre-launch buzz.")}>
-                    <MessageSquare className="w-3 h-3 mr-2" />
-                    Social Media Content
-                  </Button>
-                  <Button variant="ghost" size="sm" className="w-full justify-start text-xs h-auto py-2 px-2" onClick={() => setAiQuery("Outline an 8-week launch timeline with key milestones.")}>
-                    <MessageSquare className="w-3 h-3 mr-2" />
-                    Optimize Timeline
-                  </Button>
+                  <h4 className="text-xs font-semibold uppercase text-muted-foreground">Expert Strategies</h4>
+                  <div className="grid grid-cols-1 gap-1">
+                    <Button variant="ghost" size="sm" className="w-full justify-start text-[11px] h-auto py-2 px-2" onClick={() => handleAiAssistant("Create high-ticket sales funnel strategy including upsell and downsell paths.")}>
+                      <DollarSign className="w-3 h-3 mr-2" />
+                      Upsell/Downsell Mapping
+                    </Button>
+                    <Button variant="ghost" size="sm" className="w-full justify-start text-[11px] h-auto py-2 px-2" onClick={() => handleAiAssistant("Develop an automated follow-up process to close pending leads.")}>
+                      <Users className="w-3 h-3 mr-2" />
+                      Closing & Follow-up
+                    </Button>
+                    <Button variant="ghost" size="sm" className="w-full justify-start text-[11px] h-auto py-2 px-2" onClick={() => handleAiAssistant("Design cross-sell email flows for existing customers post-launch.")}>
+                      <Share2 className="w-3 h-3 mr-2" />
+                      Cross-Sell Campaigns
+                    </Button>
+                  </div>
                 </div>
               </CardContent>
             </Card>
