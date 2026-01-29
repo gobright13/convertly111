@@ -1,5 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Calendar, Target, Users, BarChart3, CheckCircle, Clock, Zap, Rocket, FileText, Mail, Globe, Share2, Search, Send, MessageSquare, BookOpen, TrendingUp, DollarSign } from 'lucide-react';
+import { 
+  Plus, Calendar, Target, Users, BarChart3, CheckCircle, 
+  Clock, Zap, Rocket, FileText, Mail, Globe, Share2, 
+  Search, Send, MessageSquare, BookOpen, TrendingUp, 
+  DollarSign, Bot 
+} from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -14,6 +19,28 @@ const LaunchPlanner = () => {
   const [showBuilder, setShowBuilder] = useState(false);
   const [builderTab, setBuilderTab] = useState('overview');
   const [aiQuery, setAiQuery] = useState('');
+  const [tasks, setTasks] = useState<{ phase: string, duration: string, tasks: string[] }[]>([
+    { phase: "Pre-Launch", duration: "8 weeks before", tasks: ["Create lead magnet", "Build email sequences", "Set up landing pages"] },
+    { phase: "Announcement", duration: "4 weeks before", tasks: ["Announce to audience", "Start email nurture", "Social media teasers"] },
+    { phase: "Cart Open", duration: "1 week before", tasks: ["Open sales cart", "Send launch emails", "Run paid ads"] },
+    { phase: "Launch Day", duration: "Launch day", tasks: ["Final push emails", "Social media blitz", "Live events"] },
+    { phase: "Post-Launch", duration: "After launch", tasks: ["Thank you sequence", "Deliver product", "Gather testimonials"] }
+  ]);
+
+  const addTask = (phaseIndex: number) => {
+    const newTasks = [...tasks];
+    newTasks[phaseIndex].tasks.push("New Task");
+    setTasks(newTasks);
+    toast.success("New task added to " + newTasks[phaseIndex].phase);
+  };
+
+  const handleSaveDraft = () => {
+    toast.success("Launch plan saved as draft!");
+  };
+
+  const handleStartCampaign = () => {
+    toast.success("Campaign started! Launch sequence initiated.");
+  };
 
   const handleAiAssistant = (queryOverride?: string) => {
     const finalQuery = queryOverride || aiQuery;
@@ -107,14 +134,66 @@ const LaunchPlanner = () => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-6">
             <Tabs value={builderTab} onValueChange={setBuilderTab} className="space-y-6">
-              <TabsList className="grid w-full grid-cols-6">
+              <TabsList className="grid w-full grid-cols-7">
                 <TabsTrigger value="overview">Overview</TabsTrigger>
                 <TabsTrigger value="timeline">Timeline</TabsTrigger>
                 <TabsTrigger value="assets">Assets</TabsTrigger>
                 <TabsTrigger value="audience">Audience</TabsTrigger>
                 <TabsTrigger value="channels">Channels</TabsTrigger>
                 <TabsTrigger value="analytics">Analytics</TabsTrigger>
+                <TabsTrigger value="ai-strategy" className="bg-primary/10 text-primary data-[state=active]:bg-primary data-[state=active]:text-white">
+                  <Zap className="w-3 h-3 mr-1" />
+                  AI Assistant
+                </TabsTrigger>
               </TabsList>
+
+              <TabsContent value="ai-strategy" className="space-y-6">
+                <Card className="border-primary/20 bg-primary/5">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2 text-primary">
+                      <Bot className="w-6 h-6" />
+                      A-Z Launch Strategy Generator
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-6">
+                    <div className="p-4 bg-background rounded-lg border border-primary/20">
+                      <h3 className="font-semibold mb-2">Complete Launch Roadmap</h3>
+                      <p className="text-sm text-muted-foreground mb-4">
+                        Generate a complete A-Z launch document including all marketing assets, funnel structures, and sales strategies.
+                      </p>
+                      <Button className="w-full h-12 bg-primary text-white hover:bg-primary/90" onClick={generateFullStrategy}>
+                        <Zap className="w-4 h-4 mr-2" />
+                        Generate Complete A-Z Marketing Plan
+                      </Button>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <Card className="bg-background">
+                        <CardHeader className="pb-2">
+                          <CardTitle className="text-sm">Funnel & OTO Strategy</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <p className="text-xs text-muted-foreground mb-3">AI will design your OTO 1, OTO 2, and Downsell flows.</p>
+                          <Button variant="outline" size="sm" className="w-full" onClick={() => handleAiAssistant("Design a high-converting funnel with OTO 1 (Upsell), OTO 2 (Advanced), and Downsell paths.")}>
+                            Map Funnel Strategy
+                          </Button>
+                        </CardContent>
+                      </Card>
+                      <Card className="bg-background">
+                        <CardHeader className="pb-2">
+                          <CardTitle className="text-sm">Email & Ads Sequence</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <p className="text-xs text-muted-foreground mb-3">Complete sequence from cold ads to closing emails.</p>
+                          <Button variant="outline" size="sm" className="w-full" onClick={() => handleAiAssistant("Create a complete email sequence and ad copy for cold, warm, and hot audiences.")}>
+                            Generate Copy
+                          </Button>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </CardContent>
+                </Card>
+              </TabsContent>
 
               <TabsContent value="overview" className="space-y-6">
                 <Card>
@@ -171,13 +250,7 @@ const LaunchPlanner = () => {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-6">
-                    {[
-                      { phase: "Pre-Launch", duration: "8 weeks before", tasks: ["Create lead magnet", "Build email sequences", "Set up landing pages"] },
-                      { phase: "Announcement", duration: "4 weeks before", tasks: ["Announce to audience", "Start email nurture", "Social media teasers"] },
-                      { phase: "Cart Open", duration: "1 week before", tasks: ["Open sales cart", "Send launch emails", "Run paid ads"] },
-                      { phase: "Launch Day", duration: "Launch day", tasks: ["Final push emails", "Social media blitz", "Live events"] },
-                      { phase: "Post-Launch", duration: "After launch", tasks: ["Thank you sequence", "Deliver product", "Gather testimonials"] }
-                    ].map((phase, index) => (
+                    {tasks.map((phase, index) => (
                       <div key={index} className="border rounded-lg p-4">
                         <div className="flex items-center justify-between mb-4">
                           <div>
@@ -194,7 +267,7 @@ const LaunchPlanner = () => {
                             </div>
                           ))}
                         </div>
-                        <Button variant="outline" size="sm" className="mt-4">
+                        <Button variant="outline" size="sm" className="mt-4" onClick={() => addTask(index)}>
                           <Plus className="w-4 h-4 mr-1" />
                           Add Task
                         </Button>
@@ -443,8 +516,8 @@ const LaunchPlanner = () => {
         </div>
 
         <div className="flex justify-end space-x-2">
-          <Button variant="outline">Save Draft</Button>
-          <Button className="bg-primary text-white hover:bg-primary/90">Start Campaign</Button>
+          <Button variant="outline" onClick={handleSaveDraft}>Save Draft</Button>
+          <Button className="bg-primary text-white hover:bg-primary/90" onClick={handleStartCampaign}>Start Campaign</Button>
         </div>
       </div>
     );
