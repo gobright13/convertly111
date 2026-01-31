@@ -19,8 +19,8 @@
     --secondary-foreground: 0 0% 100%;
     --muted: 220 20% 96%;
     --muted-foreground: 220 10% 40%;
-    --accent: 25 100% 95%;
-    --accent-foreground: 220 100% 15%;
+    --accent: 25 100% 50%; /* Changed to sharp orange for consistency */
+    --accent-foreground: 0 0% 100%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 98%;
     --border: 220 30% 90%;

@@ -423,36 +423,52 @@ export default function FunnelBuilder() {
           <div className="flex items-center justify-between">
             <h2 className="text-2xl font-bold">My Funnels</h2>
             <div className="flex items-center space-x-4">
-              <div className="flex bg-muted rounded-lg p-1">
-                <Button
-                  variant={dashboardView === 'all' ? 'default' : 'ghost'}
-                  size="sm"
-                  onClick={() => setDashboardView('all')}
-                >
-                  All ({savedFunnels.length})
-                </Button>
-                <Button
-                  variant={dashboardView === 'active' ? 'default' : 'ghost'}
-                  size="sm"
-                  onClick={() => setDashboardView('active')}
-                >
-                  Active ({savedFunnels.filter((f: any) => f.status === 'active').length})
-                </Button>
-                <Button
-                  variant={dashboardView === 'draft' ? 'default' : 'ghost'}
-                  size="sm"
-                  onClick={() => setDashboardView('draft')}
-                >
-                  Drafts ({savedFunnels.filter((f: any) => f.status === 'draft').length})
-                </Button>
-                <Button
-                  variant={dashboardView === 'paused' ? 'default' : 'ghost'}
-                  size="sm"
-                  onClick={() => setDashboardView('paused')}
-                >
-                  Paused ({savedFunnels.filter((f: any) => f.status === 'paused').length})
-                </Button>
-              </div>
+            <div className="flex bg-black rounded-lg p-1 border border-primary/20">
+              <Button
+                variant={dashboardView === 'all' ? 'default' : 'ghost'}
+                size="sm"
+                onClick={() => setDashboardView('all')}
+                className={cn(
+                  "transition-all",
+                  dashboardView === 'all' ? "bg-primary text-white" : "text-white/70 hover:text-white hover:bg-white/10"
+                )}
+              >
+                All ({savedFunnels.length})
+              </Button>
+              <Button
+                variant={dashboardView === 'active' ? 'default' : 'ghost'}
+                size="sm"
+                onClick={() => setDashboardView('active')}
+                className={cn(
+                  "transition-all",
+                  dashboardView === 'active' ? "bg-primary text-white" : "text-white/70 hover:text-white hover:bg-white/10"
+                )}
+              >
+                Active ({savedFunnels.filter((f: any) => f.status === 'active').length})
+              </Button>
+              <Button
+                variant={dashboardView === 'draft' ? 'default' : 'ghost'}
+                size="sm"
+                onClick={() => setDashboardView('draft')}
+                className={cn(
+                  "transition-all",
+                  dashboardView === 'draft' ? "bg-primary text-white" : "text-white/70 hover:text-white hover:bg-white/10"
+                )}
+              >
+                Drafts ({savedFunnels.filter((f: any) => f.status === 'draft').length})
+              </Button>
+              <Button
+                variant={dashboardView === 'paused' ? 'default' : 'ghost'}
+                size="sm"
+                onClick={() => setDashboardView('paused')}
+                className={cn(
+                  "transition-all",
+                  dashboardView === 'paused' ? "bg-primary text-white" : "text-white/70 hover:text-white hover:bg-white/10"
+                )}
+              >
+                Paused ({savedFunnels.filter((f: any) => f.status === 'paused').length})
+              </Button>
+            </div>
             </div>
           </div>
 

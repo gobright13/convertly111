@@ -41,7 +41,7 @@ export default function CallBookingCloser() {
       </div>
 
       {/* Tab Navigation */}
-      <div className="flex space-x-1 bg-muted rounded-lg p-1">
+      <div className="flex space-x-1 bg-black rounded-lg p-1 border border-primary/20">
         {tabs.map((tab) => (
           <Button
             key={tab.id}
@@ -49,12 +49,14 @@ export default function CallBookingCloser() {
             size="sm"
             onClick={() => setActiveTab(tab.id)}
             className={cn(
-              "flex items-center space-x-2",
-              activeTab === tab.id && "text-white"
+              "flex items-center space-x-2 transition-all duration-200",
+              activeTab === tab.id 
+                ? "bg-primary text-white shadow-lg" 
+                : "text-white/70 hover:text-white hover:bg-white/10"
             )}
           >
             <tab.icon className="w-4 h-4" />
-            <span>{tab.label}</span>
+            <span className="font-medium">{tab.label}</span>
           </Button>
         ))}
       </div>

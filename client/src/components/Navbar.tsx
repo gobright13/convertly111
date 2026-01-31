@@ -105,7 +105,7 @@ export function Navbar() {
               {navigationGroups.map((group) => (
                 <DropdownMenu key={group.name}>
                   <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="sm" className="flex items-center gap-1 h-9 px-2 text-white hover:bg-white/10 text-xs xl:text-sm whitespace-nowrap">
+                    <Button variant="ghost" size="sm" className="flex items-center gap-1 h-9 px-2 text-white hover:bg-primary hover:text-white transition-colors text-xs xl:text-sm whitespace-nowrap">
                       {group.name}
                       <ChevronDown className="h-3 w-3 opacity-70" />
                     </Button>

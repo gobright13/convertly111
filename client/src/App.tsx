@@ -165,6 +165,7 @@ const App = () => {
               <Route path="/affiliates" element={<Layout><Affiliates /></Layout>} />
               <Route path="/launch-planner" element={<Layout><LaunchPlanner /></Layout>} />
 
+              <Route path="/analytics" element={<Layout><MultiChannelSync /></Layout>} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             <VoiceFunnelsAI />
