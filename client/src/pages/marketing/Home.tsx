@@ -192,58 +192,93 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center pt-24 pb-16 overflow-hidden bg-black">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_-20%,rgba(255,127,80,0.15),transparent_70%)]"></div>
-          <div className="absolute bottom-0 left-0 right-0 h-[500px] bg-[gradient-to-t from-primary/5 to-transparent]"></div>
-        </div>
-
+      <section className="relative pt-24 pb-16 overflow-hidden bg-gradient-to-br from-secondary via-secondary/90 to-secondary">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(255,127,80,0.3),transparent_50%)]"></div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center space-y-8">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm mb-4">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
-              </span>
-              <span className="text-xs font-medium tracking-wider text-white/70 uppercase">Smart Marketing OS Active</span>
-            </div>
+          <div className="text-center">
+            <Badge className="mb-6 bg-primary text-primary-foreground border-0 hover:bg-primary/90 shadow-lg">
+              🚀 Your Smart & Intelligent Marketing OS
+            </Badge>
             
-            <h1 className="text-5xl md:text-7xl lg:text-9xl font-black tracking-tighter text-white leading-[0.9] mb-8 uppercase">
-              THE<br />
-              <span className="text-primary">CONVERSION</span><br />
-              TERMINAL
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white mb-6">
+              Convert More Visitors{" "}
+              <span className="text-primary">
+                Into Paying Clients
+              </span>{" "}
+              with AI + Expert Control
             </h1>
             
-            <div className="max-w-xl mx-auto border-l-4 border-primary pl-8 text-left">
-              <p className="text-xl md:text-2xl text-white/70 font-medium leading-tight uppercase tracking-tight">
-                Source, Convert, and Scale without boundaries. 
-              </p>
-              <p className="text-sm md:text-base text-white/40 mt-4 font-bold uppercase tracking-[0.2em]">
-                Powered by Intelligent AI Automation • Expert Control Enabled
-              </p>
-            </div>
+            <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto mb-8">
+              The complete client acquisition platform that combines AI automation with full manual control. 
+              Create funnels, run ads, build emails, and launch campaigns - your way, enhanced by AI.
+            </p>
             
-            <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-              <Button size="lg" className="h-16 px-12 bg-primary hover:bg-primary/90 text-white font-black text-xl rounded-none transition-all hover:tracking-widest" asChild>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+              <Button size="lg" className="text-lg px-8 py-4 bg-primary hover:bg-primary/90 text-primary-foreground" asChild>
                 <Link to="/dashboard">
-                  ACCESS TERMINAL
+                  Start Your Free Trial <ArrowRight className="ml-2 w-5 h-5" />
                 </Link>
               </Button>
-              <Button variant="outline" size="lg" className="h-16 px-12 bg-transparent border-white/20 text-white hover:bg-white/10 font-black text-xl rounded-none transition-all" asChild>
+              <Button variant="outline" size="lg" className="text-lg px-8 py-4 bg-white text-gray-900 border-white hover:bg-gray-100" asChild>
                 <Link to="/features">
-                  CAPABILITIES
+                  See How It Works <Zap className="ml-2 w-5 h-5" />
                 </Link>
               </Button>
             </div>
 
-            {/* Quick Stats Grid - More Mature Style */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mt-24 max-w-5xl mx-auto border-t border-white/5 pt-12">
+            {/* Trust Indicators */}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16 text-sm text-white/90">
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-4 h-4 text-primary" />
+                <span>No credit card required</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-4 h-4 text-primary" />
+                <span>14-day free trial</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-4 h-4 text-primary" />
+                <span>Full control + AI power</span>
+              </div>
+            </div>
+
+            {/* Visual Feature Preview */}
+            <div className="mt-16 relative">
+              <div className="bg-white rounded-xl shadow-2xl p-8 max-w-4xl mx-auto border border-gray-200">
+                <div className="grid md:grid-cols-3 gap-6 text-center">
+                  <div className="space-y-3">
+                    <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center mx-auto shadow-lg">
+                      <Megaphone className="w-8 h-8 text-white" />
+                    </div>
+                    <h3 className="font-semibold text-gray-900">Launch Ads Directly</h3>
+                    <p className="text-sm text-gray-600">Create and launch ads to all major platforms from one dashboard</p>
+                  </div>
+                  <div className="space-y-3">
+                    <div className="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-600 rounded-xl flex items-center justify-center mx-auto shadow-lg">
+                      <Target className="w-8 h-8 text-white" />
+                    </div>
+                    <h3 className="font-semibold text-gray-900">5-10 Step Templates</h3>
+                    <p className="text-sm text-gray-600">Proven funnel and email sequences ready to customize</p>
+                  </div>
+                  <div className="space-y-3">
+                    <div className="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-600 rounded-xl flex items-center justify-center mx-auto shadow-lg">
+                      <Users className="w-8 h-8 text-white" />
+                    </div>
+                    <h3 className="font-semibold text-gray-900">Expert Control</h3>
+                    <p className="text-sm text-gray-600">Full manual control with AI enhancement when you need it</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Stats */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-16">
               {stats.map((stat, index) => (
-                <div key={index} className="text-center group cursor-default">
-                  <div className="text-2xl md:text-3xl font-bold text-white mb-1 group-hover:text-primary transition-colors">
+                <div key={index} className="text-center">
+                  <div className="text-3xl md:text-4xl font-bold text-primary mb-2">
                     {stat.number}
                   </div>
-                  <div className="text-[10px] uppercase tracking-[0.2em] text-white/40 font-bold">{stat.label}</div>
+                  <div className="text-sm text-white/80">{stat.label}</div>
                 </div>
               ))}
             </div>
